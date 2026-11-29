@@ -12,7 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('enquiries', function (Blueprint $table) {
-            // Yeh naya column add kar rahe hain
             $table->boolean('is_deleted_by_user')->default(false);
         });
     }
@@ -23,7 +22,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('enquiries', function (Blueprint $table) {
-            // Rollback karne par yeh column delete ho jayega
             $table->dropColumn('is_deleted_by_user');
         });
     }

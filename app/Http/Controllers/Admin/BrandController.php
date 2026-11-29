@@ -16,7 +16,6 @@ class BrandController extends Controller
 
         public function store(Request $request)
     {
-        // Agar dropdown se normal brand select hui hai (custom nahi)
         if ($request->has('brand_select') && $request->brand_select !== 'custom') {
             $request->merge(['name' => $request->brand_select]);
         }

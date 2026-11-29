@@ -35,7 +35,7 @@ Route::middleware('auth')->group(function () {
 
      // Sell Your Bike Route
     Route::get('/sell-bike', function () {
-        return view('customer.sell-bike'); // Is page ko hum baad me banayenge
+        return view('customer.sell-bike');
     })->name('sell-bike.index');
 
     // Customer Enquiries List
@@ -89,6 +89,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     // ========== USER ROUTES ==========
     Route::get('/users', [\App\Http\Controllers\Admin\UserController::class, 'index'])->name('users.index');
     Route::patch('/users/{id}/toggle', [\App\Http\Controllers\Admin\UserController::class, 'toggleStatus'])->name('users.toggle');
+    Route::get('/users/active-count', [\App\Http\Controllers\Admin\UserController::class, 'getActiveCount'])->name('users.active-count');
 
     // ========== SETTINGS ROUTES ==========
     Route::get('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');

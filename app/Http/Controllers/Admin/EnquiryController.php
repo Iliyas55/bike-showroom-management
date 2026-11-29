@@ -12,7 +12,7 @@ class EnquiryController extends Controller
     {
         $enquiries = Enquiry::with('bike', 'user')
             ->withCount(['messages as unread_count' => function ($query) {
-                $query->where('user_id', '!=', null)->where('is_read', false); // Sirf customer ke unread messages
+                $query->where('user_id', '!=', null)->where('is_read', false);
             }])
             ->latest()
             ->paginate(10);
@@ -55,7 +55,6 @@ class EnquiryController extends Controller
             'is_read' => false 
         ]);
         
-        // Jab Admin reply kare, toh enquiry ko wapas user ki list mein dikha do
         $enquiry->update([
             'status' => 'contacted',
             'is_deleted_by_user' => false

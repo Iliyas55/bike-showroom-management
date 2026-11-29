@@ -10,7 +10,7 @@
     <style>
         body { 
             height: 100vh; 
-            overflow: hidden; /* Poore page ka scroll band kar dega */
+            overflow: hidden; 
             margin: 0;
         }
         .wrapper { 
@@ -20,18 +20,18 @@
         }
         .sidebar { 
             width: 250px; 
-            height: 100vh; /* Screen ki poori height lega */
+            height: 100vh;
             background: #212529; 
             color: white; 
             flex-shrink: 0; 
             display: flex;
-            flex-direction: column; /* Content ko upar-niche arrange karega */
+            flex-direction: column;
             transition: all 0.3s ease;
             z-index: 1050;
         }
         .sidebar nav {
-            flex-grow: 1; /* Menu wale hisse ko bachi hui jagah dega */
-            overflow-y: auto; /* Agar menu mein bahut items ho toh sirf menu scroll hoga */
+            flex-grow: 1;
+            overflow-y: auto;
         }
         .sidebar a { 
             color: #adb5bd; 
@@ -74,7 +74,7 @@
                 left: -250px; /* Default me hidden */
             }
             .sidebar.active {
-                left: 0; /* Toggle karne par dikhega */
+                left: 0; 
             }
             .sidebar-overlay.active {
                 display: block;
@@ -82,7 +82,6 @@
             .content {
                 padding: 15px;
             }
-            /* Topbar mein title aur welcome text chhota karein */
             .topbar-title {
                 font-size: 1.2rem !important;
             }
@@ -195,7 +194,6 @@
                         <i class="bi bi-list fs-5"></i>
                     </button>
 
-                    {{-- Chhota sa icon --}}
                     <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center topbar-icon" style="width: 45px; height: 45px;">
                         <i class="bi bi-grid-1x2-fill text-primary fs-5"></i>
                     </div>

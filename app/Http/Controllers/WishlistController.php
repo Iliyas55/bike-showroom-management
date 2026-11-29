@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Auth;
 
 class WishlistController extends Controller
 {
-    // Wishlist page dikhane ke liye
     public function index()
     {
         $wishlists = Wishlist::with('bike.brand', 'bike.images')
@@ -20,7 +19,6 @@ class WishlistController extends Controller
         return view('customer.wishlist.index', compact('wishlists'));
     }
 
-    // Wishlist mein add/remove toggle karne ke liye
     public function toggle($bikeId)
     {
         $bike = Bike::findOrFail($bikeId);

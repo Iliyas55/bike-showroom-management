@@ -14,7 +14,6 @@ class BikeController extends Controller
         $query = Bike::where('status', 'available')
             ->with('brand', 'category', 'images');
 
-        // ========== Search (name ya brand) ==========
         if ($request->filled('search')) {
             $search = $request->input('search');
             $query->where(function ($q) use ($search) {
@@ -74,11 +73,9 @@ class BikeController extends Controller
         // ========== Pagination ==========
         $bikes = $query->paginate(9)->withQueryString();
 
-        // ========== Filter dropdowns ke liye data ==========
         $brands = Brand::orderBy('name')->get();
         $categories = Category::orderBy('name')->get();
 
-        // Year dropdown ke liye: bikes table se distinct years
         $years = Bike::select('year')->distinct()->orderBy('year', 'desc')->pluck('year');
 
         return view('customer.bikes.index', compact('bikes', 'brands', 'categories', 'years'));
@@ -90,7 +87,6 @@ class BikeController extends Controller
             ->where('status', 'available')
             ->findOrFail($id);
 
-        // Related bikes (same category, alag bike)
         $relatedBikes = Bike::where('status', 'available')
             ->where('category_id', $bike->category_id)
             ->where('id', '!=', $bike->id)

@@ -117,7 +117,7 @@
             
             <div class="row g-3 justify-content-center">
                 @foreach($categories as $category)
-                    <div class="col-6 col-md-3 col-lg-2"> {{-- Size chhota karne ke liye col-lg-2 kiya --}}
+                    <div class="col-6 col-md-3 col-lg-2">
                         <a href="{{ route('bikes.index', ['category' => $category->id]) }}" class="text-decoration-none">
                             <div class="card h-100 border-0 shadow-sm text-center category-card" style="border-radius: 12px; transition: all 0.3s ease;">
                                 <div class="card-body p-3">

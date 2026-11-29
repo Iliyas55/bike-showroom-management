@@ -13,7 +13,6 @@
                     <h6 class="mb-0 fw-bold">Submit Bike Details</h6>
                 </div>
                 <div class="card-body">
-                    {{-- enctype="multipart/form-data" zaroori hai image upload ke liye --}}
                     <form action="{{ route('sell-requests.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="mb-2">

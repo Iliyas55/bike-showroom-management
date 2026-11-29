@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Auth;
 
 class EnquiryController extends Controller
 {
-        // 1. Store function (Duplicate Check ke saath)
     public function store(Request $request)
     {
         $request->validate([
@@ -21,7 +20,7 @@ class EnquiryController extends Controller
 
         $existingEnquiry = \App\Models\Enquiry::where('user_id', auth()->id())
         ->where('bike_id', $request->bike_id)
-        ->where('is_deleted_by_user', false) // Yeh check zaroori hai
+        ->where('is_deleted_by_user', false)
         ->first();
 
         if ($existingEnquiry) {
@@ -41,7 +40,6 @@ class EnquiryController extends Controller
         return back()->with('success', 'Enquiry submitted successfully!');
     }
 
-    // 2. Naya Destroy function (Delete ke liye)
     public function destroy($id)
     {
         $enquiry = \App\Models\Enquiry::where('user_id', auth()->id())->findOrFail($id);

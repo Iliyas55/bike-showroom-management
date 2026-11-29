@@ -268,7 +268,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        // Flash messages ko 3 second baad automatically hide karne ke liye
         document.addEventListener('DOMContentLoaded', function() {
             setTimeout(function() {
                 const alerts = document.querySelectorAll('.alert');
@@ -285,13 +284,11 @@
     </script>
 
     <script>
-        // Welcome bar ko 5 second baad hide karne ke liye
         document.addEventListener('DOMContentLoaded', function() {
             const welcomeBar = document.getElementById('welcomeBar');
             if (welcomeBar) {
                 setTimeout(function() {
                     welcomeBar.style.opacity = '0';
-                    // Fade out hone ke baad (0.5 sec) isko poori tarah hata dein
                     setTimeout(function() {
                         welcomeBar.remove();
                     }, 500);

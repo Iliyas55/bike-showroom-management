@@ -154,7 +154,7 @@
             const finalValue = brandSelect.value === 'custom' ? brandNameInput.value.toLowerCase() : brandSelect.value.toLowerCase();
             
             if (finalValue !== '' && existingBrands.includes(finalValue)) {
-                e.preventDefault(); // Form submit hone se roko
+                e.preventDefault();
                 alert('This brand already exists in the list! Please choose a different name.');
             }
         });

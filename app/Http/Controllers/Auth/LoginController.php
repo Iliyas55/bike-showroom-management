@@ -11,7 +11,6 @@ class LoginController extends Controller
 {
     public function showLoginForm()
     {
-        // URL se msg parameter check karein
         if (request()->query('msg') == 'enquiry') {
             session()->flash('error', 'You must login to send an enquiry.');
         } elseif (request()->query('msg') == 'wishlist') {
@@ -40,7 +39,7 @@ class LoginController extends Controller
 
             if (!$user->isActive()) {
                 Auth::logout();
-                return back()->withErrors(['email' => 'Your account is deactivated. Please contact the showroom.']);
+                return back()->withErrors(['email' => 'Your account is deactivated By Admin. Please contact the showroom.']);
             }
 
             if ($user->isAdmin()) {

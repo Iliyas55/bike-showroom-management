@@ -59,7 +59,7 @@ class BikeController extends Controller
                 BikeImage::create([
                     'bike_id' => $bike->id,
                     'image_path' => $path,
-                    'is_primary' => $index === 0, // Pehli image primary hogi
+                    'is_primary' => $index === 0,
                 ]);
             }
         }
