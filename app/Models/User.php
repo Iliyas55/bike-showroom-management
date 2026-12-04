@@ -19,6 +19,8 @@ class User extends Authenticatable
         'address',
         'is_admin',
         'is_active',
+        'security_question',
+        'security_answer',
     ];
 
     protected $hidden = [

@@ -256,6 +256,10 @@
                     </div>
                 </div>
 
+                <div class="text-end mb-3">
+                    <a href="{{ route('password.request') }}" class="text-muted small text-decoration-none">Forgot Password?</a>
+                </div>
+
                 <button type="submit" class="btn-submit">Sign In</button>
             </form>
 

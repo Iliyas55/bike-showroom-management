@@ -17,26 +17,28 @@ class RegisterController extends Controller
         return view('auth.register', compact('setting'));
     }
 
-    public function register(Request $request)
+        public function register(Request $request)
     {
-        $validated = $request->validate([
+        $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'phone' => 'required|string|max:20',
             'password' => 'required|string|min:6|confirmed',
+            'security_question' => 'required|string',
+            'security_answer' => 'required|string',
         ]);
 
         $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'phone' => $validated['phone'],
-            'password' => $validated['password'],
-            'is_admin' => false,
-            'is_active' => true,
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'password' => Hash::make($request->password),
+            'security_question' => $request->security_question,
+            'security_answer' => Hash::make($request->security_answer),
         ]);
 
         Auth::login($user);
 
-        return redirect()->route('home')->with('success', 'Registration successful! Welcome to Mujawar Automobiles.');
+        return redirect()->route('home')->with('success', 'Registration successful! Welcome to ' . \App\Models\ShowroomSetting::getSetting()->showroom_name);
     }
 }

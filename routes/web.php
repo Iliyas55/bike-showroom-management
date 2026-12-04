@@ -7,11 +7,21 @@ use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 // ========== Public Routes ==========
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/bikes', [BikeController::class, 'index'])->name('bikes.index');
 Route::get('/bikes/{id}', [BikeController::class, 'show'])->name('bikes.show');
+
+// API route for Forgot Password Security Question
+Route::get('/api/get-security-question', function (Request $request) {
+    $user = \App\Models\User::where('email', $request->email)->first();
+    if ($user) {
+        return response()->json(['question' => $user->security_question]);
+    }
+    return response()->json(['question' => null]);
+});
 
 // ========== Guest Routes ==========
 Route::middleware('guest')->group(function () {
@@ -20,6 +30,9 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login']);
+
+    Route::get('/forgot-password', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'showForm'])->name('password.request');
+    Route::post('/forgot-password', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'resetPassword'])->name('password.reset.submit');
 });
 
 // ========== Authenticated Routes (Customer) ==========

@@ -265,6 +265,29 @@
                     </div>
                 </div>
 
+                                {{-- Security Question --}}
+                <div>
+                    <label class="form-label">Security Question <span class="text-danger">*</span></label>
+                    <div class="input-group-custom">
+                        <select name="security_question" class="form-control-custom" required style="padding-left: 16px;">
+                            <option value="" disabled selected>Select a question</option>
+                            <option value="What is your favourite animal?">What is your favourite animal?</option>
+                            <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                            <option value="What was your first bike?">What was your first bike?</option>
+                            <option value="What is your favourite color?">What is your favourite color?</option>
+                        </select>
+                    </div>
+                </div>
+
+                {{-- Security Answer --}}
+                <div>
+                    <label class="form-label">Security Answer <span class="text-danger">*</span></label>
+                    <div class="input-group-custom">
+                        <input type="text" name="security_answer" class="form-control-custom" placeholder="Your answer (e.g. Dog)" required>
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                </div>
+
                 <button type="submit" class="btn-submit">Create Account</button>
             </form>
 
