@@ -44,12 +44,12 @@ class EnquiryController extends Controller
         return view('admin.enquiries.show', compact('enquiry'));
     }
 
-        public function reply(Request $request, $id)
+    public function reply(Request $request, $id)
     {
         $request->validate(['message' => 'required|string']);
         $enquiry = Enquiry::findOrFail($id);
         
-        $enquiry->messages()->create([
+        $msg = $enquiry->messages()->create([
             'user_id' => null,
             'message' => $request->message,
             'is_read' => false 
@@ -59,6 +59,15 @@ class EnquiryController extends Controller
             'status' => 'contacted',
             'is_deleted_by_user' => false
         ]);
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => $msg->message,
+                'time' => $msg->created_at->timezone('Asia/Kolkata')->format('h:i A'),
+                'date' => $msg->created_at->isToday() ? 'Today' : $msg->created_at->timezone('Asia/Kolkata')->format('d M'),
+            ]);
+        }
 
         return back()->with('success', 'Reply sent to customer!');
     }
