@@ -5,17 +5,20 @@
 @section('content')
 
         {{-- ========== HERO SECTION ========== --}}
-    <section class="position-relative overflow-hidden text-white" style="min-height: 65vh; display: flex; align-items: center;">
+    <section class="position-relative overflow-hidden text-white" style="min-height: 90vh; display: flex; align-items: center;">
         
         @auth
+            {{-- Background Image --}}
             <div class="position-absolute top-0 start-0 w-100 h-100" 
-                 style="background-image: url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=2070&auto=format&fit=crop'); 
+                 style="background-image: url('{{ asset('images/Mujawar Automobiles Motorcycle Showroom.png') }}'); 
                         background-size: cover; 
-                        background-position: center; 
-                        z-index: -1;">
+                        background-position: center;
+                        background-repeat: no-repeat;
+                        z-index: -2;">
             </div>
+            
             <div class="position-absolute top-0 start-0 w-100 h-100" 
-                 style="background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 100%); z-index: -1;">
+                 style="background: linear-gradient(90deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.0) 100%); z-index: -1;">
             </div>
         @else
             <div class="position-absolute top-0 start-0 w-100 h-100" 
@@ -29,21 +32,36 @@
             <div class="row align-items-center">
                 
                 <div class="col-lg-7 mb-5 mb-lg-0">
-                    @auth
+                                        @auth
                         <div class="animate-fade-in-up">
-                            <span class="badge bg-primary mb-3 px-3 py-2 rounded-pill fw-bold shadow-sm">Welcome Back!</span>
-                            <h1 class="display-5 fw-bold mb-2">Hello, {{ explode(' ', auth()->user()->name)[0] }}! 👋</h1>
-                            <p class="lead mb-4 text-white" style="font-size: 1.1rem; font-weight: 500;">
-                                Welcome to <span class="fw-bold text-warning">{{ $setting->showroom_name }}</span>. Thanks for visiting us today!
+                            <span class="badge bg-primary bg-opacity-75 mb-2 px-3 py-2 rounded-pill fw-bold shadow-sm" style="backdrop-filter: blur(5px); font-size: 0.85rem; letter-spacing: 1px;">
+                                <i class="bi bi-stars me-1"></i> Welcome Back!
+                            </span>
+                            
+                            <h1 class="display-6 fw-bold mb-2" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">
+                                Hello, <span class="text-warning">{{ explode(' ', auth()->user()->name)[0] }}</span>! 👋
+                            </h1>
+                            
+                            <p class="lead mb-3 text-white" style="font-size: 1rem; font-weight: 500; text-shadow: 1px 1px 6px rgba(0,0,0,0.9); max-width: 550px;">
+                                Welcome to <span class="fw-bold text-warning">{{ $setting->showroom_name }}</span>. 
+                                Thanks for visiting us today!
                             </p>
                             
-                            <div class="d-flex flex-wrap gap-3 mt-4">
-                                <a href="{{ route('bikes.index') }}" class="btn btn-primary btn-lg px-4 fw-bold shadow-sm rounded-pill hover-lift">
-                                    <i class="bi bi-search"></i> Explore Bikes
+                                                        <div class="d-flex flex-wrap gap-3 mt-3 mb-4">
+                                <a href="{{ route('bikes.index') }}" class="btn btn-md px-4 py-2 rounded-pill fw-bold shadow-lg hover-lift" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border: 2px solid #ffc107; color: #fff;">
+                                    <i class="bi bi-search me-2 text-warning"></i> Explore Bikes
                                 </a>
-                                <a href="{{ route('wishlist.index') }}" class="btn btn-outline-light btn-lg px-4 fw-bold rounded-pill hover-lift" style="backdrop-filter: blur(5px); background: rgba(255,255,255,0.1);">
-                                    <i class="bi bi-heart"></i> My Wishlist
+                                <a href="{{ route('wishlist.index') }}" class="btn btn-md px-4 py-2 rounded-pill fw-bold hover-lift" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); color: #fff;">
+                                    <i class="bi bi-heart me-2"></i> My Wishlist
                                 </a>
+                            </div>
+
+                            {{-- Modern Quote --}}
+                            <div class="mt-4 pt-3 border-top border-white border-opacity-25">
+                                <p class="text-white fst-italic mb-0" style="font-size: 0.95rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
+                                    <i class="bi bi-quote fs-4 text-warning align-middle me-1"></i>
+                                    “Your Dream Ride, Within Your Budget. Great Bikes, Great Value!”
+                                </p>
                             </div>
                         </div>
                     @else

@@ -30,14 +30,20 @@ class AppServiceProvider extends ServiceProvider
             $view->with('globalUnreadEnquiryIds', $unreadEnquiryIds);
         });
 
-                View::composer('layouts.app', function ($view) {
+        View::composer('layouts.app', function ($view) {
             if (auth()->check()) {
-                $userUnreadCount = EnquiryMessage::whereHas('enquiry', function($q) {
+                $userUnreadCount = \App\Models\EnquiryMessage::whereHas('enquiry', function($q) {
                     $q->where('user_id', auth()->id())
                       ->where('is_deleted_by_user', false);
                 })->whereNull('user_id')->where('is_read', false)->count();
                 
+                $globalSellUpdatesCount = \App\Models\SellRequest::where('user_id', auth()->id())
+                    ->where('status', '!=', 'pending')
+                    ->where('is_read_by_user', false)
+                    ->count();
+                
                 $view->with('globalUserUnreadCount', $userUnreadCount);
+                $view->with('globalSellUpdatesCount', $globalSellUpdatesCount);
             }
         });
 

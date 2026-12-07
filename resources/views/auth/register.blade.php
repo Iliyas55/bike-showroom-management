@@ -83,11 +83,15 @@
             color: #374151;
             margin-bottom: 6px;
         }
+        
+        /* Input Group Custom FIX */
         .input-group-custom {
             position: relative;
             margin-bottom: 15px;
         }
-        .input-group-custom i {
+        
+        /* Left Icon */
+        .input-icon-left {
             position: absolute;
             left: 16px;
             top: 50%;
@@ -95,10 +99,12 @@
             color: #9ca3af;
             font-size: 1.1rem;
             transition: color 0.3s;
+            z-index: 10;
         }
+
         .form-control-custom {
             width: 100%;
-            padding: 11px 16px 11px 45px;
+            padding: 11px 45px 11px 45px; /* Dono taraf padding */
             background: #f9fafb;
             border: 1px solid #e5e7eb;
             border-radius: 10px;
@@ -112,9 +118,10 @@
             border-color: #374151;
             box-shadow: 0 0 0 4px rgba(55, 65, 81, 0.1);
         }
-        .form-control-custom:focus + i {
+        .form-control-custom:focus ~ .input-icon-left {
             color: #374151;
         }
+        /* Right Icon (Eye) */
         .toggle-password-btn {
             position: absolute;
             right: 12px;
@@ -126,6 +133,7 @@
             cursor: pointer;
             padding: 5px;
             transition: color 0.3s;
+            z-index: 10;
         }
         .toggle-password-btn:hover {
             color: #374151;
@@ -211,15 +219,15 @@
             @endif
 
             {{-- Form --}}
-            <form method="POST" action="{{ route('register') }}">
+            <form method="POST" action="{{ route('register') }}" autocomplete="off">
                 @csrf
 
                 {{-- Full Name --}}
                 <div>
                     <label class="form-label">Full Name</label>
                     <div class="input-group-custom">
-                        <input type="text" name="name" class="form-control-custom" value="{{ old('name') }}" placeholder="John Doe" required>
-                        <i class="bi bi-person"></i>
+                        <input type="text" name="name" class="form-control-custom" placeholder="John Doe" required>
+                        <i class="bi bi-person input-icon-left"></i>
                     </div>
                 </div>
 
@@ -227,8 +235,8 @@
                 <div>
                     <label class="form-label">Email Address</label>
                     <div class="input-group-custom">
-                        <input type="email" name="email" class="form-control-custom" value="{{ old('email') }}" placeholder="name@example.com" required>
-                        <i class="bi bi-envelope"></i>
+                        <input type="email" name="email" class="form-control-custom" placeholder="name@example.com" required>
+                        <i class="bi bi-envelope input-icon-left"></i>
                     </div>
                 </div>
 
@@ -236,8 +244,8 @@
                 <div>
                     <label class="form-label">Phone Number</label>
                     <div class="input-group-custom">
-                        <input type="text" name="phone" class="form-control-custom" value="{{ old('phone') }}" placeholder="+91 98765 43210" required>
-                        <i class="bi bi-telephone"></i>
+                        <input type="text" name="phone" class="form-control-custom" placeholder="+91" required>
+                        <i class="bi bi-telephone input-icon-left"></i>
                     </div>
                 </div>
 
@@ -245,8 +253,8 @@
                 <div>
                     <label class="form-label">Password</label>
                     <div class="input-group-custom">
-                        <input type="password" name="password" id="regPassword" class="form-control-custom" placeholder="Minimum 6 characters" required>
-                        <i class="bi bi-lock"></i>
+                        <input type="password" name="password" id="regPassword" class="form-control-custom" placeholder="Minimum 6 characters" required autocomplete="new-password">
+                        <i class="bi bi-lock input-icon-left"></i>
                         <button type="button" class="toggle-password-btn" onclick="togglePassword('regPassword', 'eyeIcon1')">
                             <i class="bi bi-eye" id="eyeIcon1"></i>
                         </button>
@@ -257,15 +265,15 @@
                 <div>
                     <label class="form-label">Confirm Password</label>
                     <div class="input-group-custom">
-                        <input type="password" name="password_confirmation" id="regConfirmPassword" class="form-control-custom" placeholder="Confirm your password" required>
-                        <i class="bi bi-lock-fill"></i>
+                        <input type="password" name="password_confirmation" id="regConfirmPassword" class="form-control-custom" placeholder="Confirm your password" required autocomplete="new-password">
+                        <i class="bi bi-lock-fill input-icon-left"></i>
                         <button type="button" class="toggle-password-btn" onclick="togglePassword('regConfirmPassword', 'eyeIcon2')">
                             <i class="bi bi-eye" id="eyeIcon2"></i>
                         </button>
                     </div>
                 </div>
 
-                                {{-- Security Question --}}
+                {{-- Security Question --}}
                 <div>
                     <label class="form-label">Security Question <span class="text-danger">*</span></label>
                     <div class="input-group-custom">
@@ -283,8 +291,8 @@
                 <div>
                     <label class="form-label">Security Answer <span class="text-danger">*</span></label>
                     <div class="input-group-custom">
-                        <input type="text" name="security_answer" class="form-control-custom" placeholder="Your answer (e.g. Dog)" required>
-                        <i class="bi bi-shield-lock"></i>
+                        <input type="text" name="security_answer" class="form-control-custom" placeholder="Your answer (e.g. cat)" required>
+                        <i class="bi bi-shield-lock input-icon-left"></i>
                     </div>
                 </div>
 

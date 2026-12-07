@@ -11,7 +11,7 @@ class SellRequest extends Model
 
     protected $fillable = [
         'user_id', 'brand', 'model', 'year', 'km_driven', 
-        'expected_price', 'condition', 'description', 'image', 'status', 'admin_remarks'
+        'expected_price', 'condition', 'description', 'image', 'status', 'admin_remarks', 'is_read_by_user'
     ];
 
     public function user()

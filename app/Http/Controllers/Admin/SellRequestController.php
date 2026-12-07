@@ -26,6 +26,7 @@ class SellRequestController extends Controller
         $sellRequest->update([
             'status' => $request->status,
             'admin_remarks' => $request->admin_remarks,
+            'is_read_by_user' => false,
         ]);
 
         return back()->with('success', 'Sell request updated successfully!');

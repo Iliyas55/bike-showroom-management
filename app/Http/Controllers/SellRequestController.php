@@ -9,7 +9,15 @@ class SellRequestController extends Controller
 {
     public function index()
     {
-        $requests = SellRequest::where('user_id', auth()->id())->latest()->paginate(10);
+        \App\Models\SellRequest::where('user_id', auth()->id())
+            ->where('status', '!=', 'pending')
+            ->update(['is_read_by_user' => true]);
+
+        $requests = SellRequest::where('user_id', auth()->id())
+            ->with('images')
+            ->latest()
+            ->paginate(10);
+
         return view('customer.sell-requests.index', compact('requests'));
     }
 

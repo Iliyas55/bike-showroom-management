@@ -82,11 +82,15 @@
             color: #374151;
             margin-bottom: 8px;
         }
+        
+        /* Input Group Custom FIX */
         .input-group-custom {
             position: relative;
             margin-bottom: 20px;
         }
-        .input-group-custom i {
+        
+        /* Left Icon (Lock/Envelope) */
+        .input-icon-left {
             position: absolute;
             left: 16px;
             top: 50%;
@@ -94,10 +98,12 @@
             color: #9ca3af;
             font-size: 1.1rem;
             transition: color 0.3s;
+            z-index: 10;
         }
+
         .form-control-custom {
             width: 100%;
-            padding: 12px 16px 12px 45px;
+            padding: 12px 45px 12px 45px; /* Dono taraf padding */
             background: #f9fafb;
             border: 1px solid #e5e7eb;
             border-radius: 10px;
@@ -111,9 +117,11 @@
             border-color: #374151;
             box-shadow: 0 0 0 4px rgba(55, 65, 81, 0.1);
         }
-        .form-control-custom:focus + i {
+        .form-control-custom:focus ~ .input-icon-left {
             color: #374151;
         }
+        
+        /* Right Icon (Eye) */
         .toggle-password-btn {
             position: absolute;
             right: 12px;
@@ -125,6 +133,7 @@
             cursor: pointer;
             padding: 5px;
             transition: color 0.3s;
+            z-index: 10;
         }
         .toggle-password-btn:hover {
             color: #374151;
@@ -240,7 +249,7 @@
                     <label class="form-label">Email Address</label>
                     <div class="input-group-custom">
                         <input type="email" name="email" class="form-control-custom" value="{{ old('email') }}" placeholder="name@example.com" required>
-                        <i class="bi bi-envelope"></i>
+                        <i class="bi bi-envelope input-icon-left"></i>
                     </div>
                 </div>
 
@@ -249,14 +258,20 @@
                     <label class="form-label">Password</label>
                     <div class="input-group-custom">
                         <input type="password" name="password" id="loginPassword" class="form-control-custom" placeholder="Enter your password" required>
-                        <i class="bi bi-lock"></i>
+                        <i class="bi bi-lock input-icon-left"></i>
                         <button type="button" class="toggle-password-btn" onclick="togglePassword('loginPassword', 'eyeIcon')">
                             <i class="bi bi-eye" id="eyeIcon"></i>
                         </button>
                     </div>
                 </div>
 
-                <div class="text-end mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="remember" id="remember">
+                        <label class="form-check-label text-muted small" for="remember">
+                            Remember Me
+                        </label>
+                    </div>
                     <a href="{{ route('password.request') }}" class="text-muted small text-decoration-none">Forgot Password?</a>
                 </div>
 

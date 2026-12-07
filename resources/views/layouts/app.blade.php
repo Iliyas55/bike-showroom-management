@@ -228,7 +228,7 @@
 
     {{-- ========== FLASH MESSAGES ========== --}}
     @if(session('success') || session('error') || ($errors->any() && !request()->routeIs('login') && !request()->routeIs('register')))
-        <div class="container mt-3">
+        <div class="position-absolute w-100" style="top: 80px; z-index: 1050;">
             @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
                     <i class="bi bi-check-circle-fill"></i> {{ session('success') }}
